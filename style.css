@@ -1,0 +1,497 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --gold: #f5d69a;
+    --light-gold: #ffe9c3;
+    --white: #fff8ff;
+    --pink: #ffb4df;
+    --glass: rgba(30, 13, 48, 0.48);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #170d2b;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* YOUR UPLOADED PHOTOGRAPH */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+
+    background-image: url("fireworks-city.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    transform: scale(1.03);
+    animation: backgroundGlow 12s ease-in-out infinite alternate;
+}
+
+.background-shade {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(23, 8, 38, 0.12),
+            rgba(24, 8, 39, 0.48)
+        ),
+        radial-gradient(
+            circle at center,
+            transparent 10%,
+            rgba(15, 5, 29, 0.38) 100%
+        );
+}
+
+@keyframes backgroundGlow {
+    from {
+        transform: scale(1.03);
+    }
+    to {
+        transform: scale(1.09);
+    }
+}
+
+/* FLOATING SPARKLES */
+
+.sparkle-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.sparkle {
+    position: absolute;
+    color: #ffe9c3;
+    opacity: 0;
+    animation: sparkleFloat linear infinite;
+    text-shadow: 0 0 12px #ffb4df;
+}
+
+@keyframes sparkleFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.5);
+    }
+    30% {
+        opacity: 0.8;
+    }
+    70% {
+        opacity: 0.5;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-120px) scale(1.3);
+    }
+}
+
+/* GENERAL PAGE STRUCTURE */
+
+main {
+    min-height: 100vh;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 45px 20px;
+
+    align-items: center;
+    justify-content: center;
+
+    animation: pageAppear 0.8s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* GLASS PANELS */
+
+.glass-panel,
+.content-panel {
+    width: min(760px, 100%);
+    padding: 55px 45px;
+
+    text-align: center;
+
+    background: var(--glass);
+    border: 1px solid rgba(255, 222, 185, 0.35);
+    border-radius: 25px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 35px rgba(255, 153, 216, 0.12),
+        0 20px 70px rgba(0, 0, 0, 0.25),
+        inset 0 0 30px rgba(255, 255, 255, 0.035);
+}
+
+.content-panel {
+    width: min(850px, 100%);
+    background: rgba(27, 12, 47, 0.58);
+}
+
+/* TYPOGRAPHY */
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+h1,
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: clamp(45px, 8vw, 76px);
+    line-height: 1.06;
+    color: #fff8ff;
+    text-shadow: 0 0 25px rgba(255, 190, 230, 0.3);
+}
+
+h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+h2 {
+    font-size: clamp(35px, 6vw, 52px);
+    color: var(--light-gold);
+    margin-bottom: 16px;
+}
+
+.gold-line {
+    width: 95px;
+    height: 1px;
+    margin: 28px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+    box-shadow: 0 0 12px var(--gold);
+}
+
+.intro {
+    max-width: 490px;
+    margin: 22px auto;
+    line-height: 1.9;
+    font-size: 14px;
+    color: #f6e8f6;
+}
+
+.invitation {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-style: italic;
+    margin: 25px 0 35px;
+}
+
+.small-note {
+    margin-top: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(255, 240, 255, 0.72);
+}
+
+/* BUTTONS */
+
+.main-button {
+    padding: 16px 29px;
+    border: 1px solid rgba(255, 224, 180, 0.8);
+    border-radius: 50px;
+
+    color: #27132f;
+    background: linear-gradient(
+        120deg,
+        #ffe7b7,
+        #e9b5d9,
+        #ffe7b7
+    );
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+
+    cursor: pointer;
+    transition: 0.35s ease;
+
+    box-shadow: 0 0 25px rgba(255, 199, 220, 0.2);
+}
+
+.main-button span {
+    margin-left: 9px;
+    font-size: 16px;
+}
+
+.main-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px rgba(255, 210, 230, 0.55);
+}
+
+/* CHOICE PAGE */
+
+.section-description {
+    max-width: 500px;
+    margin: 0 auto 35px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #f4e4f5;
+}
+
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.choice-card {
+    min-height: 175px;
+    padding: 23px 14px;
+
+    border: 1px solid rgba(255, 224, 210, 0.4);
+    border-radius: 17px;
+
+    background: rgba(255, 255, 255, 0.09);
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    cursor: pointer;
+    transition: 0.4s ease;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.choice-card:hover {
+    transform: translateY(-7px);
+    background: rgba(255, 255, 255, 0.17);
+    border-color: var(--gold);
+    box-shadow: 0 0 28px rgba(255, 190, 225, 0.2);
+}
+
+.choice-icon {
+    font-size: 35px;
+    margin-bottom: 5px;
+}
+
+.choice-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.choice-desc {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: #fff0f5;
+}
+
+.choice-arrow {
+    color: var(--pink);
+    font-size: 19px;
+    margin-top: 5px;
+}
+
+/* FUNNY SURPRISE PAGE */
+
+.surprise-panel {
+    max-width: 680px;
+}
+
+.surprise-icon {
+    font-size: 60px;
+    margin: 12px 0 18px;
+    animation: gentleFloat 3s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.funny-subtitle {
+    color: var(--pink);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.funny-message {
+    max-width: 490px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 2.1;
+    color: #fff3fa;
+}
+
+.funny-punchline {
+    margin: 25px auto 35px;
+    max-width: 480px;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-style: italic;
+    color: var(--gold);
+}
+
+/* FINALE */
+
+.finale-panel {
+    max-width: 760px;
+}
+
+.finale-star {
+    font-size: 48px;
+    color: var(--gold);
+    margin: 12px 0;
+    text-shadow: 0 0 25px #ffc5ec;
+    animation: gentleFloat 3s ease-in-out infinite;
+}
+
+.final-wish {
+    max-width: 550px;
+    margin: 0 auto 28px;
+    font-size: 13px;
+    line-height: 2.1;
+    color: #fff1fa;
+}
+
+.finale-panel h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--light-gold);
+    margin-bottom: 24px;
+}
+
+.happy-new-year {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--pink);
+    margin-bottom: 30px;
+    text-shadow: 0 0 15px rgba(255, 180, 223, 0.5);
+}
+
+/* FIREWORKS CANVAS */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    .screen {
+        padding: 25px 14px;
+    }
+
+    .glass-panel,
+    .content-panel {
+        padding: 38px 20px;
+        border-radius: 20px;
+    }
+
+    .choice-grid {
+        gap: 11px;
+    }
+
+    .choice-card {
+        min-height: 155px;
+        padding: 17px 8px;
+    }
+
+    .choice-name {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+    .choice-desc {
+        font-size: 9px;
+    }
+
+    .eyebrow {
+        letter-spacing: 3px;
+        font-size: 9px;
+    }
+
+    .intro,
+    .final-wish {
+        font-size: 12px;
+    }
+
+    .main-button {
+        padding: 15px 20px;
+        font-size: 10px;
+    }
+
+    .happy-new-year {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
